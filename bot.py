@@ -3,7 +3,7 @@ import websocket
 import uuid
 import time
 import asyncio
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Dict, List, Optional
 import logging
 
@@ -11,7 +11,6 @@ from aiogram import Bot, Dispatcher
 from aiogram.enums import ParseMode
 from aiogram.types import Message
 from aiogram.filters import Command
-import aiohttp
 
 # Настройка логирования
 logging.basicConfig(
@@ -147,7 +146,7 @@ class MessageFormatter:
         attachments_html = MessageFormatter.process_attachments(attaches, message_id)
         
         # Собираем итоговое сообщение
-        result = f"✉️ <b>Новое сообщение из Max</b>\n"
+        result = "✉️ <b>Новое сообщение из Max</b>\n"
         
         if formatted_text:
             result += f"\n{formatted_text}\n"
@@ -587,5 +586,5 @@ if __name__ == '__main__':
         # Гарантируем закрытие сессии при выходе
         try:
             asyncio.run(bot.session.close())
-        except:
+        except Exception:
             pass

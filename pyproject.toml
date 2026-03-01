@@ -1,0 +1,12 @@
+[project]
+name = "max-redirect"
+version = "0.1.0"
+description = "Forward messages from MAX"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiogram>=3.25.0",
+    "requests>=2.32.5",
+    "ruff>=0.15.4",
+    "websocket-client>=1.9.0",
+]
