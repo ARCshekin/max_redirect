@@ -1,60 +1,47 @@
-# max_redirect
+# MAX → Telegram Relay
 
-Бот создан для пересылки сообщений из Национального мессенджера Max в телеграмм. В случае сложностей с установкой, напишите мне в телеграмм: @fazan_arcenty
+A small Python bot that forwards new messages and attachments from a MAX chat to Telegram.
 
-## Получение параметров
+## Features
 
-Для настройки бота нужно узнать следующие данные:
+- Reads recent MAX messages through a WebSocket connection
+- Preserves basic message formatting
+- Forwards text, photos, and files to Telegram
+- Avoids duplicate delivery during a running session
 
-Телеграмм:
-- ID чата
-- Токен бота для пересылки
+## Requirements
 
-Max:
-- ID чата
-- Токен пользователя
+- Python 3.10+
+- A Telegram bot token and destination chat ID
+- A MAX account token and source chat ID
 
-### Телеграмм
+## Setup
 
-Получить токен бота можно с помощью создания бота в BotFather: https://t.me/BotFather
-Узнать ID чата можно например с помощью разных ботов, советую https://t.me/WhatChatIDBot. Если id начинается с минуса - оставьте минус
-
-### Max
-
-Для начала нужно зайти в веб-версию мессенджера.
-Чтобы узнать ID интересующего вас чата - зайдите в него и скопируйте новую ссылку. Она будет иметь вид "https://web.max.ru/-69258601204457" (будет другое число). Это число ВМЕСТЕ СО ЗНАКОМ В НАЧАЛЕ - и есть id чата
-
-Узнать токен пользователя немного сложнее. Для этого откройте инструменты разработчика, перейдите в раздел "Сеть" и перезагрузите страницу. Найдите в списке websocket, откройте его, откройте второй раздел "messages" (сообщения) и откройте третье отправленное сообщение. Оно будет выглядеть так:
-
-```
-{
-    "ver":11,
-    "cmd":0,
-    "seq":1,
-    "opcode":19,
-    "payload":{
-        "interactive":true,
-        "token":"An_Sx6HQ9H...RwrqVuWU",
-        "chatsCount":40,
-        "chatsSync":0,
-        "contactsSync":0,
-        "presenceSync":-1,
-        "draftsSync":0
-    }
-}
+```bash
+git clone https://github.com/ARCshekin/max_redirect.git
+cd max_redirect
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Длинный токен и будет нужной нам информацией
+Open `bot.py` and replace the four placeholder values in the configuration section:
 
-## Запуск бота
-Предполагаю, что у вас на компьютере уже установлен язык python и пакетный мессенджер pip
+- `TOKEN` — MAX session token
+- `CHAT_ID` — MAX source chat ID
+- `TG_BOT_TOKEN` — Telegram bot token
+- `TG_CHAT_ID` — Telegram destination chat ID
 
-Вставьте все полученные параметры в код bot.py (30-33 строки). После этого, установите нужные пакеты командой
-```
-pip3 install -r requirements.txt
-```
+Then run:
 
-После чего запустите бота:
-```
+```bash
 python3 bot.py
 ```
+
+## Security
+
+Never commit real tokens. Treat the MAX session token like a password, use a dedicated account where possible, and revoke credentials immediately if they are exposed. This project uses an unofficial MAX WebSocket interface, so compatibility can change without notice.
+
+## Status
+
+Experimental personal utility. Review the code and platform terms before production use.
